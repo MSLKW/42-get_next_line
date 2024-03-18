@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:25 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/10 18:59:21 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/18 17:55:09 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@
 #include <unistd.h>
 #include <stdlib.h>
 
+#define BUFFER_SIZE 1024
+
 char	*get_next_line(int fd);
+int		append_text(char *text, int *index, int fd);
 
 #endif

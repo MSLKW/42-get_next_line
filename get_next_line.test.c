@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 19:02:31 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/10 21:54:22 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/18 18:00:02 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,34 @@
 #include <unistd.h>
 #include <fcntl.h>
 
-void	printstuff(char *str)
+#include "get_next_line.h"
+
+void	printstr(char *str, ssize_t size)
 {
-	while (*str != '\0')
+	ssize_t	index;
+
+	index = 0;
+	while (index < size)
 	{
-		printf("str int: %i\n", *str);
-		str++;
+		printf("%c", str[index]);
+		index++;
 	}
+	printf("\n");
 }
 
-int	read_line(int fd)
+void	printline(int fd)
 {
-	char	line[50];
-	ssize_t test = read(fd, &line, 50);
-	printf("line: \"%s\" | test: %zu | fd: %i", line, test, fd);
-	printstuff(line);
-	return (fd);
+	printf("get_next_line: \"%s\"\n", get_next_line(fd));
 }
 
 int	main(void)
 {
 	int fd = open("./log.txt", O_RDONLY);
+	int	fd2 = open("./log2.txt", O_RDONLY);
 
-	read_line(fd);
+	for(int i = 0; i < 5; i++)
+	{
+		printline(fd);
+		printline(fd2);
+	}
 }
