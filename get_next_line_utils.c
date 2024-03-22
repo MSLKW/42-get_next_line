@@ -6,23 +6,91 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:59:35 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/22 12:04:46 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/22 15:53:59 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	append_text(char *text, int *index, int fd)
+void	*ft_calloc(size_t count, size_t size)
 {
-	char	char_buf[1];
-	ssize_t	size_read;
+	unsigned char	*ptr;
+	size_t			index;
 
-	size_read = read(fd, char_buf, 1 * sizeof(char));
-	if (size_read == 0 || size_read == -1)
-		return (size_read);
-	text[*index] = char_buf[0];
-	(*index)++;
-	if (char_buf[0] == '\n')
+	if ((size != 0 && count > UINT_MAX / size)
+		|| (count != 0 && size > UINT_MAX / count))
+		ptr = NULL;
+	else
+	{
+		ptr = malloc(size * count);
+		if (ptr == NULL)
+			return (NULL);
+		index = 0;
+		while (index < (size * count))
+			ptr[index++] = (unsigned char)'\0';
+	}
+	return (ptr);
+}
+
+int	ft_strlen(const char *str)
+{
+	int	count;
+
+	count = 0;
+	while (str[count] != '\0')
+		count++;
+	return (count);
+}
+
+size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+{
+	size_t	index;
+
+	index = -1;
+	if (size == 0 || dest == NULL || src == NULL)
+		return (ft_strlen(src));
+	while (++index < size - 1 && src[index] != '\0')
+	{
+		dest[index] = src[index];
+	}
+	dest[index] = '\0';
+	return (ft_strlen(src));
+}
+
+size_t	ft_strlcat(char *dest, const char *src, size_t size)
+{
+	size_t	dest_length;
+	size_t	src_length;
+	size_t	src_index;
+
+	if (dest == NULL && size == 0)
 		return (0);
-	return (1);
+	dest_length = ft_strlen(dest);
+	src_length = ft_strlen(src);
+	if (size <= dest_length)
+		return (src_length + size);
+	src_index = 0;
+	while (src[src_index] != '\0' && src_index < size - dest_length - 1)
+	{
+		dest[dest_length + src_index] = src[src_index];
+		src_index++;
+	}
+	dest[dest_length + src_index] = '\0';
+	return (dest_length + src_length);
+}
+
+char	*ft_strjoin(const char *s1, const char *s2)
+{
+	char	*joined_str;
+	size_t	joined_str_size;
+
+	if (s1 == NULL || s2 == NULL)
+		return (NULL);
+	joined_str_size = ft_strlen(s1) + ft_strlen(s2) + NULL_SIZE;
+	joined_str = ft_calloc(joined_str_size, sizeof(char));
+	if (joined_str == NULL)
+		return (NULL);
+	ft_strlcpy(joined_str, (char *)s1, ft_strlen(s1) + NULL_SIZE);
+	ft_strlcat(joined_str, (char *)s2, joined_str_size);
+	return (joined_str);
 }

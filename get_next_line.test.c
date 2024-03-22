@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   test.c                                             :+:      :+:    :+:   */
+/*   get_next_line.test.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 19:02:31 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/18 18:00:02 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/22 17:26:20 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,13 @@ void	printline(int fd)
 int	main(void)
 {
 	int fd = open("./log.txt", O_RDONLY);
-	int	fd2 = open("./log2.txt", O_RDONLY);
+	// int	fd2 = open("./log2.txt", O_RDONLY);
 
-	for(int i = 0; i < 5; i++)
+	for(int i = 0; i < 10; i++)
 	{
+		// printline(fd);
+		// printline(fd2);
 		printline(fd);
-		printline(fd2);
+		// get_next_line(fd);
 	}
 }
