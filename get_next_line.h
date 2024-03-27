@@ -6,22 +6,22 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:25 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/22 16:48:52 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/27 18:59:16 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-#include <unistd.h>
-#include <stdlib.h>
+# include <unistd.h>
+# include <stdlib.h>
 
-#ifndef BUFFER_SIZE
-#define BUFFER_SIZE 1024
-#endif
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1024
+# endif
 
-#define NULL_SIZE 1
-#define UINT_MAX 4294967296
+# define NULL_SIZE 1
+# define UINT_MAX 4294967296
 
 // get_next_line.c
 char	*get_next_line(int fd);

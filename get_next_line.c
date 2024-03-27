@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:46 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/22 17:26:03 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/27 19:01:02 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,11 @@ char	*append_buff(int fd, char *line)
 			return (NULL);
 		}
 		else if (size_read == 0)
-			break;
+			break ;
 		buffer[size_read] = '\0';
 		line = ft_strjoin(line, buffer);
 		if (line == NULL)
-			break;
+			break ;
 	}
 	free(buffer);
 	return (line);
@@ -77,9 +77,9 @@ char	*clean_buff_line(char *buff_line)
 // WILL free buff_line
 char	*set_buff_bit(char *buff_line)
 {
-	int	index;
-	int	buff_bits_count;
-	int	buff_bits_index;
+	int		index;
+	int		buff_bits_count;
+	int		buff_bits_index;
 	char	*buff_bits;
 
 	index = 0;
@@ -88,7 +88,7 @@ char	*set_buff_bit(char *buff_line)
 	if (buff_line[index] == '\0')
 		return (NULL);
 	buff_bits_count = 0;
-	while(buff_line[index + buff_bits_count] != '\0')
+	while (buff_line[index + buff_bits_count] != '\0')
 		buff_bits_count++;
 	buff_bits = ft_calloc(buff_bits_count + NULL_SIZE, sizeof(char));
 	if (buff_bits == NULL)
@@ -105,7 +105,7 @@ char	*set_buff_bit(char *buff_line)
 char	*get_next_line(int fd)
 {
 	static char	*buff_line;
-	char	*next_line;
+	char		*next_line;
 
 	if (buff_line == NULL)
 	{

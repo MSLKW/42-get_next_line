@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:59:35 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/22 15:53:59 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/03/27 18:59:47 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	*ft_calloc(size_t count, size_t size)
 			return (NULL);
 		index = 0;
 		while (index < (size * count))
-			ptr[index++] = (unsigned char)'\0';
+			ptr[index++] = (unsigned char) '\0';
 	}
 	return (ptr);
 }
