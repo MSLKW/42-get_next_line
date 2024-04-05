@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:46 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/27 19:01:02 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/04/05 16:09:01 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,13 @@ char	*ft_strchr(const char *str, int c)
 	return (NULL);
 }
 
+// ft_strjoin frees line
 char	*append_buff(int fd, char *line)
 {
 	char	*buffer;
 	ssize_t	size_read;
 
-	buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
+	buffer = ft_calloc(BUFFER_SIZE + NULL_SIZE, sizeof(char));
 	if (buffer == NULL)
 		return (NULL);
 	size_read = 1;
@@ -42,6 +43,7 @@ char	*append_buff(int fd, char *line)
 		if (size_read == -1)
 		{
 			free(buffer);
+			free(line);
 			return (NULL);
 		}
 		else if (size_read == 0)
@@ -54,7 +56,7 @@ char	*append_buff(int fd, char *line)
 	free(buffer);
 	return (line);
 }
-
+// can't ft_strlcpy properly here
 char	*clean_buff_line(char *buff_line)
 {
 	int		index;
@@ -63,9 +65,7 @@ char	*clean_buff_line(char *buff_line)
 	index = 0;
 	while (buff_line[index] != '\n' && buff_line[index] != '\0')
 		index++;
-	if (buff_line[index] == '\0' && index != 0)
-		buff_line[index] = '\n';
-	else if (buff_line[index] == '\0' && index == 0)
+	if (buff_line[index] == '\0' && index == 0)
 		return (NULL);
 	clean_line = ft_calloc(index + 2, sizeof(char));
 	if (clean_line == NULL)
@@ -74,7 +74,6 @@ char	*clean_buff_line(char *buff_line)
 	return (clean_line);
 }
 
-// WILL free buff_line
 char	*set_buff_bit(char *buff_line)
 {
 	int		index;
@@ -86,7 +85,10 @@ char	*set_buff_bit(char *buff_line)
 	while (buff_line[index] != '\n' && buff_line[index] != '\0')
 		index++;
 	if (buff_line[index] == '\0')
+	{
+		free(buff_line);
 		return (NULL);
+	}
 	buff_bits_count = 0;
 	while (buff_line[index + buff_bits_count] != '\0')
 		buff_bits_count++;
@@ -109,7 +111,7 @@ char	*get_next_line(int fd)
 
 	if (buff_line == NULL)
 	{
-		buff_line = ft_calloc(1, sizeof(char));
+		buff_line = ft_calloc(NULL_SIZE, sizeof(char));
 		if (buff_line == NULL)
 			return (NULL);
 	}
@@ -117,6 +119,6 @@ char	*get_next_line(int fd)
 	if (buff_line == NULL)
 		return (NULL);
 	next_line = clean_buff_line(buff_line);
-	buff_line = set_buff_bit(buff_line);
+	buff_line = set_buff_bit(buff_line); // frees the buff_line given and returns freeable buff_bits
 	return (next_line);
 }

@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:59:35 by maxliew           #+#    #+#             */
-/*   Updated: 2024/03/27 18:59:47 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/04/05 15:13:31 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,8 @@ size_t	ft_strlcat(char *dest, const char *src, size_t size)
 	return (dest_length + src_length);
 }
 
-char	*ft_strjoin(const char *s1, const char *s2)
+// joins string and frees s1
+char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*joined_str;
 	size_t	joined_str_size;
@@ -90,7 +91,8 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	joined_str = ft_calloc(joined_str_size, sizeof(char));
 	if (joined_str == NULL)
 		return (NULL);
-	ft_strlcpy(joined_str, (char *)s1, ft_strlen(s1) + NULL_SIZE);
-	ft_strlcat(joined_str, (char *)s2, joined_str_size);
+	ft_strlcpy(joined_str, s1, ft_strlen(s1) + NULL_SIZE);
+	ft_strlcat(joined_str, s2, joined_str_size);
+	free(s1);
 	return (joined_str);
 }
