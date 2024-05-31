@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:46 by maxliew           #+#    #+#             */
-/*   Updated: 2024/04/05 16:09:01 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/05/30 11:32:25 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ char	*ft_strchr(const char *str, int c)
 	return (NULL);
 }
 
-// ft_strjoin frees line
 char	*append_buff(int fd, char *line)
 {
 	char	*buffer;
@@ -56,7 +55,7 @@ char	*append_buff(int fd, char *line)
 	free(buffer);
 	return (line);
 }
-// can't ft_strlcpy properly here
+
 char	*clean_buff_line(char *buff_line)
 {
 	int		index;
@@ -96,9 +95,8 @@ char	*set_buff_bit(char *buff_line)
 	if (buff_bits == NULL)
 		return (NULL);
 	buff_bits_index = 0;
-	index++;
 	while (buff_bits_index < buff_bits_count)
-		buff_bits[buff_bits_index++] = buff_line[index++];
+		buff_bits[buff_bits_index++] = buff_line[++index];
 	buff_bits[buff_bits_index] = '\0';
 	free(buff_line);
 	return (buff_bits);
@@ -119,6 +117,6 @@ char	*get_next_line(int fd)
 	if (buff_line == NULL)
 		return (NULL);
 	next_line = clean_buff_line(buff_line);
-	buff_line = set_buff_bit(buff_line); // frees the buff_line given and returns freeable buff_bits
+	buff_line = set_buff_bit(buff_line);
 	return (next_line);
 }

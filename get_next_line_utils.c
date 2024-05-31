@@ -6,7 +6,7 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:59:35 by maxliew           #+#    #+#             */
-/*   Updated: 2024/04/05 15:13:31 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/05/30 11:24:08 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ size_t	ft_strlcat(char *dest, const char *src, size_t size)
 	return (dest_length + src_length);
 }
 
-// joins string and frees s1
 char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*joined_str;
