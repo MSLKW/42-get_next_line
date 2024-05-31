@@ -6,12 +6,11 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:46 by maxliew           #+#    #+#             */
-/*   Updated: 2024/05/30 11:50:01 by maxliew          ###   ########.fr       */
+/*   Updated: 2024/05/31 14:00:09 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-#include <stdio.h>
 
 char	*ft_strchr(const char *str, int c)
 {
