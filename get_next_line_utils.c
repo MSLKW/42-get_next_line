@@ -6,13 +6,13 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:59:35 by maxliew           #+#    #+#             */
-/*   Updated: 2024/05/30 11:24:08 by maxliew          ###   ########.fr       */
+/*   Updated: 2025/08/08 11:46:15 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void	*ft_calloc(size_t count, size_t size)
+void	*ft_calloc_gnl(size_t count, size_t size)
 {
 	unsigned char	*ptr;
 	size_t			index;
@@ -32,7 +32,7 @@ void	*ft_calloc(size_t count, size_t size)
 	return (ptr);
 }
 
-int	ft_strlen(const char *str)
+int	ft_strlen_gnl(const char *str)
 {
 	int	count;
 
@@ -42,22 +42,22 @@ int	ft_strlen(const char *str)
 	return (count);
 }
 
-size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+size_t	ft_strlcpy_gnl(char *dest, const char *src, size_t size)
 {
 	size_t	index;
 
 	index = -1;
 	if (size == 0 || dest == NULL || src == NULL)
-		return (ft_strlen(src));
+		return (ft_strlen_gnl(src));
 	while (++index < size - 1 && src[index] != '\0')
 	{
 		dest[index] = src[index];
 	}
 	dest[index] = '\0';
-	return (ft_strlen(src));
+	return (ft_strlen_gnl(src));
 }
 
-size_t	ft_strlcat(char *dest, const char *src, size_t size)
+size_t	ft_strlcat_gnl(char *dest, const char *src, size_t size)
 {
 	size_t	dest_length;
 	size_t	src_length;
@@ -65,8 +65,8 @@ size_t	ft_strlcat(char *dest, const char *src, size_t size)
 
 	if (dest == NULL && size == 0)
 		return (0);
-	dest_length = ft_strlen(dest);
-	src_length = ft_strlen(src);
+	dest_length = ft_strlen_gnl(dest);
+	src_length = ft_strlen_gnl(src);
 	if (size <= dest_length)
 		return (src_length + size);
 	src_index = 0;
@@ -79,19 +79,19 @@ size_t	ft_strlcat(char *dest, const char *src, size_t size)
 	return (dest_length + src_length);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+char	*ft_strjoin_gnl(char *s1, char *s2)
 {
 	char	*joined_str;
 	size_t	joined_str_size;
 
 	if (s1 == NULL || s2 == NULL)
 		return (NULL);
-	joined_str_size = ft_strlen(s1) + ft_strlen(s2) + NULL_SIZE;
-	joined_str = ft_calloc(joined_str_size, sizeof(char));
+	joined_str_size = ft_strlen_gnl(s1) + ft_strlen_gnl(s2) + NULL_SIZE;
+	joined_str = ft_calloc_gnl(joined_str_size, sizeof(char));
 	if (joined_str == NULL)
 		return (NULL);
-	ft_strlcpy(joined_str, s1, ft_strlen(s1) + NULL_SIZE);
-	ft_strlcat(joined_str, s2, joined_str_size);
+	ft_strlcpy_gnl(joined_str, s1, ft_strlen_gnl(s1) + NULL_SIZE);
+	ft_strlcat_gnl(joined_str, s2, joined_str_size);
 	free(s1);
 	return (joined_str);
 }

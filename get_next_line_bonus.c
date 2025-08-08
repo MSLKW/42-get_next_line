@@ -6,13 +6,13 @@
 /*   By: maxliew <maxliew@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 18:58:46 by maxliew           #+#    #+#             */
-/*   Updated: 2024/05/31 14:00:09 by maxliew          ###   ########.fr       */
+/*   Updated: 2025/08/08 11:46:15 by maxliew          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-char	*ft_strchr(const char *str, int c)
+char	*ft_strchr_gnl(const char *str, int c)
 {
 	char	*ptr;
 
@@ -31,11 +31,11 @@ char	*append_buff(int fd, char *line)
 	char	*buffer;
 	ssize_t	size_read;
 
-	buffer = ft_calloc(BUFFER_SIZE + NULL_SIZE, sizeof(char));
+	buffer = ft_calloc_gnl(BUFFER_SIZE + NULL_SIZE, sizeof(char));
 	if (buffer == NULL)
 		return (NULL);
 	size_read = 1;
-	while (ft_strchr(line, '\n') == NULL)
+	while (ft_strchr_gnl(line, '\n') == NULL)
 	{
 		size_read = read(fd, buffer, BUFFER_SIZE);
 		if (size_read == -1)
@@ -47,7 +47,7 @@ char	*append_buff(int fd, char *line)
 		else if (size_read == 0)
 			break ;
 		buffer[size_read] = '\0';
-		line = ft_strjoin(line, buffer);
+		line = ft_strjoin_gnl(line, buffer);
 		if (line == NULL)
 			break ;
 	}
@@ -65,10 +65,10 @@ char	*clean_buff_line(char *buff_line)
 		index++;
 	if (buff_line[index] == '\0' && index == 0)
 		return (NULL);
-	clean_line = ft_calloc(index + 2, sizeof(char));
+	clean_line = ft_calloc_gnl(index + 2, sizeof(char));
 	if (clean_line == NULL)
 		return (NULL);
-	ft_strlcpy(clean_line, buff_line, index + 2);
+	ft_strlcpy_gnl(clean_line, buff_line, index + 2);
 	return (clean_line);
 }
 
@@ -90,7 +90,7 @@ char	*set_buff_bit(char *buff_line)
 	buff_bits_count = 0;
 	while (buff_line[index + buff_bits_count] != '\0')
 		buff_bits_count++;
-	buff_bits = ft_calloc(buff_bits_count + NULL_SIZE, sizeof(char));
+	buff_bits = ft_calloc_gnl(buff_bits_count + NULL_SIZE, sizeof(char));
 	if (buff_bits == NULL)
 		return (NULL);
 	buff_bits_index = 0;
@@ -110,7 +110,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	if (buff_line[fd] == NULL)
 	{
-		buff_line[fd] = ft_calloc(NULL_SIZE, sizeof(char));
+		buff_line[fd] = ft_calloc_gnl(NULL_SIZE, sizeof(char));
 		if (buff_line[fd] == NULL)
 			return (NULL);
 	}
