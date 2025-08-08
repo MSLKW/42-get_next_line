@@ -1,1 +1,3 @@
 a.out
+*.o
+get_next_line.a
